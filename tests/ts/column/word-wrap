@@ -1,0 +1,56 @@
+#!/usr/bin/env bash
+#
+# Regression tests for column --word-wrap
+
+TS_TOPDIR="${0%/*}/../.."
+TS_DESC="word-wrap"
+
+. "$TS_TOPDIR/functions.sh"
+ts_init "$*"
+
+ts_check_test_command "$TS_CMD_COLUMN"
+ts_cd "$TS_OUTDIR"
+
+ts_init_subtest "basic"
+printf 'Name:Description\nApple:short\nBanana:this is a very very long description\nOrange:hello world\n' \
+    | "$TS_CMD_COLUMN" -t -s ':' -c 25 -W 2 --word-wrap \
+    >> "$TS_OUTPUT" 2>> "$TS_ERRLOG"
+ts_finalize_subtest
+
+ts_init_subtest "longword"
+printf 'Name:Description\nApple:ABCDEFGHIJKLMNOPQRSTUVWXYZ\n' \
+    | "$TS_CMD_COLUMN" -t -s ':' -c 25 -W 2 --word-wrap \
+    >> "$TS_OUTPUT" 2>> "$TS_ERRLOG"
+ts_finalize_subtest
+
+ts_init_subtest "multicol"
+printf 'Name:Age:Description\nKim:23:this is a very very long description\nLee:25:hello world\n' \
+    | "$TS_CMD_COLUMN" -t -s ':' -c 35 -W 3 --word-wrap \
+    >> "$TS_OUTPUT" 2>> "$TS_ERRLOG"
+ts_finalize_subtest
+
+ts_init_subtest "no-wrap"
+
+output=$(printf 'Name:Description\nApple:hello world\n' |
+    "$TS_CMD_COLUMN" -t -s ':' -c 25 --word-wrap 2>&1)
+status=$?
+
+printf 'status=%s\nmessage=%s\n' "$status" "$output" \
+    >> "$TS_OUTPUT"
+
+ts_finalize_subtest
+
+
+ts_init_subtest "conflict"
+
+output=$(printf 'Name:Description\nApple:hello world\n' |
+    "$TS_CMD_COLUMN" -t -s ':' -c 25 -W 2 \
+    --word-wrap --wrap-separator ' ' 2>&1)
+status=$?
+
+printf 'status=%s\nmessage=%s\n' "$status" "$output" \
+    >> "$TS_OUTPUT"
+
+ts_finalize_subtest
+
+ts_finalize

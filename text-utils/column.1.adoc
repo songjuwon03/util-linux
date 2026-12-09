@@ -190,6 +190,9 @@ Specify the columns where multi-line cells can be used for long text. By default
 *--wrap-separator* _string_::
 Use _string_ as a separator for wrapping text within columns that have wrapping enabled. The separator is replaced with newlines when the text is displayed. This option requires table mode and columns with wrapping enabled (see *--table-wrap*). For example, use `|` to allow wrapping at pipe characters within column data.
 
+*--word-wrap*::
+Wrap text at word boundaries instead of splitting words whenever possible. This option requires *--table-wrap* to specify the columns to wrap. Words longer than the available column width are split when necessary. This option cannot be used together with *--wrap-separator*.
+
 *-H, --table-hide* _columns_::
 Don't print the specified columns. The special placeholder '*-*' may be used to hide all unnamed columns (see *--table-columns*).
 
@@ -323,6 +326,17 @@ John  A
 Jane  A
       data
       scientist
+....
+
+Print a table with word-aware wrapping:
+
+....
+printf 'Name:Description\nApple:short\nBanana:this is a very very long description\n' | column --table --separator ':' --output-width 25 --table-wrap 2 --word-wrap
+Name    Description
+Apple   short
+Banana  this is a very
+        very long
+        description
 ....
 
 == SEE ALSO
