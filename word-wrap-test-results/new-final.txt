@@ -1,0 +1,16 @@
+ID  TEXT
+1   im am doing
+    opensourcesw
+    project
+2   im   doing
+    opensourcesw
+    project
+3   나는 오픈소스
+    소프트웨어
+    프로젝트를
+    진행합니다
+4   im doing
+    오픈소스 project
+    한글 English
+5   opensourceswproj
+    ectdevelopment
